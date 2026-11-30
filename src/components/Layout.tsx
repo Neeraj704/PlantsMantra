@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -5,6 +6,7 @@ import { TopAnnouncementBar } from './TopAnnouncementBar';
 import { CampaignBanner } from './CampaignBanner';
 import { CartDrawer } from './CartDrawer';
 import { StickySpendBar } from './StickySpendBar';
+import PageLoader from './PageLoader';
 
 const Layout = () => {
   return (
@@ -13,7 +15,9 @@ const Layout = () => {
       <CampaignBanner />
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <CartDrawer />

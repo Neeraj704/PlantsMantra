@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 
 import logo from '@/assets/logo.png';
+import PageLoader from '@/components/PageLoader';
 
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -136,7 +137,9 @@ const AdminLayout = () => {
           }`}
         >
           <div className="p-3 sm:p-5 md:p-6 lg:p-8">
-            <Outlet />
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>
